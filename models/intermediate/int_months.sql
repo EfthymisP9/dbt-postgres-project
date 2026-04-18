@@ -9,5 +9,5 @@ WITH months AS (
 
 )
 
-SELECT `month`
+SELECT "month"
 FROM months
