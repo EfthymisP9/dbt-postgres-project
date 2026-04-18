@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_months
+    description: Monthly calendar spine used for invoice amortization.
+    columns:
+      - name: month
+        description: First day of each calendar month.
+        tests:
+          - not_null
+          - unique

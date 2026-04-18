@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_invoice_months
+    description: One row per invoice per covered month, with evenly allocated monthly revenue.
+    columns:
+      - name: invoice_id
+        tests:
+          - not_null
+
+      - name: month
+        tests:
+          - not_null
+
+      - name: allocated_mrr_usd
+        tests:
+          - not_null
+
+      - name: country
+        tests:
+          - not_null
+
+      - name: use_case
+        tests:
+          - not_null

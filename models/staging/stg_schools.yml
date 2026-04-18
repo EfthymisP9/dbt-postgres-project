@@ -1,0 +1,26 @@
+ersion: 2
+
+models:
+  - name: stg_schools
+    description: Cleaned school records.
+    columns:
+      - name: school_id
+        description: Primary key of the school.
+        tests:
+          - not_null
+          - unique
+
+      - name: school_name
+        description: Name of the school.
+
+      - name: use_case
+        description: Business use case of the school.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - b2b_course_sellers
+                - b2c_course_sellers
+                - customer_training
+                - corporate_training
+                - government_ngos

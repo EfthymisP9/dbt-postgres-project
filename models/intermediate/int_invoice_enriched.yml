@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_invoice_enriched
+    description: Invoices enriched with customer, subscription, school, and product attributes.
+    columns:
+      - name: invoice_id
+        tests:
+          - not_null
+          - unique
+
+      - name: country
+        tests:
+          - not_null
+
+      - name: use_case
+        tests:
+          - not_null
+
+      - name: billing_frequency
+        tests:
+          - not_null

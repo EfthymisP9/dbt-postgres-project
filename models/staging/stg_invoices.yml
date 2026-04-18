@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_invoices
+    description: Cleaned invoice records.
+    columns:
+      - name: invoice_id
+        tests:
+          - not_null
+          - unique

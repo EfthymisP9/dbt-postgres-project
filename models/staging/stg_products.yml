@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: Cleaned product records.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+
+      - name: billing_frequency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["monthly", "quarterly", "annual"]

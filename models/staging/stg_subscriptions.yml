@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_subscriptions
+    description: Cleaned subscription records.
+    columns:
+      - name: subscription_id
+        description: Primary key of the subscription.
+        tests:
+          - not_null
+          - unique
+
+      - name: school_id
+        description: Foreign key to the school entity.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_schools')
+              field: school_id
+
+      - name: billing_method
+        description: Billing method used for the subscription.
+
+      - name: status
+        description: Current subscription status.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["active", "cancelled"]
+
+      - name: start_date
+        description: Start date of the subscription.
+
+      - name: billed_until_date
+        description: Date until which the subscription has been billed.
